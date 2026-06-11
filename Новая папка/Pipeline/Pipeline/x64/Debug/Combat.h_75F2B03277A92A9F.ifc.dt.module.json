@@ -1,0 +1,22 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "Pipeline\\x64\\Debug\\Combat.obj",
+            "outputs": [
+                "Pipeline\\x64\\Debug\\Combat.h_75F2B03277A92A9F.ifc.dt.module.json",
+                "Pipeline\\x64\\Debug\\Combat.h_75F2B03277A92A9F.ifc.dt.d.json",
+                "Pipeline\\x64\\Debug\\Combat.h.ifc"
+            ],
+            "provides": [
+                {
+                    "logical-name": "D:\\Oblov_Ryabova\\Disaster-Bros\\Новая папка\\Pipeline\\Combat.h",
+                    "source-path": "d:\\oblov_ryabova\\disaster-bros\\новая папка\\pipeline\\combat.h",
+                    "lookup-method": "absolute"
+                }
+            ],
+            "requires": []
+        }
+    ]
+}

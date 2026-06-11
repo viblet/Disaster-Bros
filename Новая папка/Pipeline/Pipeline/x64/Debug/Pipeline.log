@@ -1,0 +1,26 @@
+﻿  Проверка источников на наличие зависимостей модуля…
+  Scenes.h
+  Combat.h
+  GameState.h
+  Компиляция…
+  Combat.h
+  GameState.h
+  Scenes.h
+D:\Oblov_Ryabova\Disaster-Bros\Новая папка\Pipeline\GameState.h(119,24): warning C4267: инициализация: преобразование из "size_t" в "int"; возможна потеря данных
+  (компиляция исходного файла "Combat.h")
+  
+D:\Oblov_Ryabova\Disaster-Bros\Новая папка\Pipeline\GameState.h(119,24): warning C4267: инициализация: преобразование из "size_t" в "int"; возможна потеря данных
+D:\Oblov_Ryabova\Disaster-Bros\Новая папка\Pipeline\GameState.h(119,24): warning C4267: инициализация: преобразование из "size_t" в "int"; возможна потеря данных
+  (компиляция исходного файла "Scenes.h")
+  
+  Pipeline.cpp
+D:\Oblov_Ryabova\Disaster-Bros\Новая папка\Pipeline\GameState.h(119,24): warning C4267: инициализация: преобразование из "size_t" в "int"; возможна потеря данных
+  (компиляция исходного файла "Pipeline.cpp")
+  
+  Scenes.cpp
+D:\Oblov_Ryabova\Disaster-Bros\Новая папка\Pipeline\GameState.h(119,24): warning C4267: инициализация: преобразование из "size_t" в "int"; возможна потеря данных
+  (компиляция исходного файла "Scenes.cpp")
+  
+  Utils.cpp
+  Создание кода...
+  Pipeline.vcxproj -> D:\Oblov_Ryabova\Disaster-Bros\Новая папка\Pipeline\x64\Debug\Pipeline.exe

@@ -1,0 +1,22 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "Pipeline\\x64\\Debug\\Scenes.obj",
+            "outputs": [
+                "Pipeline\\x64\\Debug\\Scenes.h_2688B7FEC40B6936.ifc.dt.module.json",
+                "Pipeline\\x64\\Debug\\Scenes.h_2688B7FEC40B6936.ifc.dt.d.json",
+                "Pipeline\\x64\\Debug\\Scenes.h.ifc"
+            ],
+            "provides": [
+                {
+                    "logical-name": "D:\\Oblov_Ryabova\\Disaster-Bros\\Новая папка\\Pipeline\\Scenes.h",
+                    "source-path": "d:\\oblov_ryabova\\disaster-bros\\новая папка\\pipeline\\scenes.h",
+                    "lookup-method": "absolute"
+                }
+            ],
+            "requires": []
+        }
+    ]
+}

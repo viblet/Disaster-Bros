@@ -1,0 +1,22 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "Pipeline\\x64\\Debug\\GameState.h.obj",
+            "outputs": [
+                "D:\\Oblov_Ryabova\\Disaster-Bros\\Новая папка\\Pipeline\\Pipeline\\x64\\Debug\\vc145.pdb",
+                "Pipeline\\x64\\Debug\\",
+                "D:\\Oblov_Ryabova\\Disaster-Bros\\Новая папка\\Pipeline\\Pipeline\\x64\\Debug\\GameState.h.ifc"
+            ],
+            "provides": [
+                {
+                    "logical-name": "GameState.h",
+                    "source-path": "d:\\oblov_ryabova\\disaster-bros\\новая папка\\pipeline\\gamestate.h",
+                    "lookup-method": "absolute"
+                }
+            ],
+            "requires": []
+        }
+    ]
+}
