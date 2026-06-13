@@ -2,13 +2,13 @@
 
 bool DungeonLevel::Run(GameState& game) {
     currentRoom = 0;
-    while (currentRoom < rooms.size() && game.health > 0 && game.sanity > 0) {
+    while (currentRoom < (int)rooms.size() && game.health > 0 && game.sanity > 0) {
         ClearScreen();
 
         SetColor(WHITE);
-        cout << "\n============================================================\n";
-        cout << "  " << locationName << " - Комната " << (currentRoom + 1) << "/" << rooms.size() << "\n";
-        cout << "============================================================\n\n";
+        cout << "\n+==========================================================+\n";
+        cout << "|  " << locationName << " - Room " << (currentRoom + 1) << "/" << (int)rooms.size() << "                                                  |\n";
+        cout << "+==========================================================+\n\n";
 
         cout << rooms[currentRoom].description << "\n\n";
 
@@ -20,7 +20,7 @@ bool DungeonLevel::Run(GameState& game) {
             continue;
         }
 
-        for (int i = 0; i < rooms[currentRoom].choices.size(); i++) {
+        for (int i = 0; i < (int)rooms[currentRoom].choices.size(); i++) {
             cout << "  [" << i + 1 << "] " << rooms[currentRoom].choices[i].text << "\n";
         }
         cout << "\n  > ";
@@ -28,7 +28,7 @@ bool DungeonLevel::Run(GameState& game) {
         int choice;
         cin >> choice;
 
-        if (choice >= 1 && choice <= rooms[currentRoom].choices.size()) {
+        if (choice >= 1 && choice <= (int)rooms[currentRoom].choices.size()) {
             ClearScreen();
             SetColor(WHITE);
             cout << "\n\n  " << rooms[currentRoom].choices[choice - 1].resultText << "\n\n";
@@ -43,12 +43,12 @@ bool DungeonLevel::Run(GameState& game) {
 
     ClearScreen();
     SetColor(WHITE);
-    cout << "\n\n============================================================\n";
-    cout << "              УРОВЕНЬ ПРОЙДЕН!\n";
-    cout << "============================================================\n";
-    cout << "\n  Вы получили улику!\n";
+    cout << "\n\n+==========================================================+\n";
+    cout << "|                    LEVEL COMPLETE!                       |\n";
+    cout << "+==========================================================+\n";
+    cout << "\n  You received a clue!\n";
 
-    game.AddClue("Что-то найдено в " + locationName, locationName);
+    game.AddClue("Something found in " + locationName, locationName);
     game.Heal(10);
     game.RestoreSanity(5);
 
@@ -57,52 +57,63 @@ bool DungeonLevel::Run(GameState& game) {
 }
 
 DungeonLevel CreateSchoolLevel(GameState& game) {
-    DungeonLevel level("ШКОЛА", 3);
+    DungeonLevel level("SCHOOL", 3);
 
     RoomEvent room1;
-    room1.description = "Вы входите в пустой класс. На доске странные символы. В углу стоит старая парта, а из коридора слышны шаги.";
+    room1.description = "You enter an empty classroom. Strange symbols on the board. An old desk stands in the corner, footsteps echo from the hallway.";
     room1.choices = {
-        {"Осмотреть парту", [](GameState& g) {
-            g.AddItem("Старый дневник", "Странные записи о ритуалах", 0);
-            g.AddClue("В дневнике написано: 'Они приходят из подвала школы'", "Школа");
+        {"Search the desk", [](GameState& g) {
+            g.AddItem("Old Diary", "Strange ritual notes", 0);
+            g.AddClue("The diary says: 'They come from the school basement'", "School");
             g.RestoreSanity(5);
-        }, "Вы находите старый дневник под партой. В нём описаны какие-то ритуалы..."},
+        }, "You find an old diary under the desk. It describes some rituals..."},
 
-        {"Выйти в коридор", [](GameState& g) {
+        {"Go to the hallway", [](GameState& g) {
             g.TakeDamage(5);
-            g.AddClue("Коридор школы ведёт в заброшенное крыло", "Школа");
-        }, "В коридоре на вас набрасывается тень! Вы получаете 5 урона, но замечаете указатель в заброшенное крыло..."}
+            g.AddClue("School hallway leads to abandoned wing", "School");
+        }, "A shadow attacks you in the hallway! You take 5 damage but notice a sign to the abandoned wing..."}
     };
     level.SetRoom(0, room1);
 
     RoomEvent room2;
-    room2.description = "Внезапно из темноты появляется ОДЕРЖИМЫЙ УЧЕНИК!";
+    room2.description = "Suddenly, a POSSESSED STUDENT emerges from the darkness!";
     room2.hasCombat = true;
-    room2.combatEnemy = { "Одержимый ученик",
-                        "    ████████\n"
-                        "   ██░░░░░░██\n"
-                        "  ██░░████░░██\n"
-                        "  ██░░██░░░░██\n"
-                        "   ██░░██████\n"
-                        "    ████████\n"
-                        "      ██\n"
-                        "      ██",
-                        GREEN, 30, 8, 10, 50, "Серебряный ключ" };
+
+    // Создаём способности для врага
+    vector<Ability> enemyAbilities = {
+        {"Claw Swipe", "Sharp claws attack", 3, 8, 15, 5, false, 0, false, "", 0},
+        {"Insane Scream", "Damages sanity", 2, 0, 0, 10, false, 0, false, "", 0}
+    };
+
+    Enemy possessedStudent;
+    possessedStudent.name = "Possessed Student";
+    possessedStudent.ascii = "    ████████\n   ██░░░░░░██\n  ██░░████░░██\n  ██░░██░░░░██\n   ██░░██████\n    ████████\n      ██\n      ██";
+    possessedStudent.color = GREEN;
+    possessedStudent.health = 30;
+    possessedStudent.maxHealth = 30;
+    possessedStudent.tempo = 12;
+    possessedStudent.damage = 8;
+    possessedStudent.sanityDamage = 10;
+    possessedStudent.rewardMoney = 50;
+    possessedStudent.rewardItem = "Silver Key";
+    possessedStudent.abilities = enemyAbilities;
+
+    room2.combatEnemy = possessedStudent;
     level.SetRoom(1, room2);
 
     RoomEvent room3;
-    room3.description = "Вы в кабинете директора. На столе лежит раскрытая книга и странный амулет.";
+    room3.description = "You are in the principal's office. On the desk lie an open book and a strange amulet.";
     room3.choices = {
-        {"Взять амулет", [](GameState& g) {
-            g.AddItem("Защитный амулет", "Защищает от темных сил", 2);
+        {"Take the amulet", [](GameState& g) {
+            g.AddItem("Protective Amulet", "Protects from dark forces", 2);
             g.luck += 2;
-        }, "Амулет светится теплом. Вы чувствуете защиту (+2 к удаче)"},
+        }, "The amulet glows warmly. You feel protected (+2 luck)"},
 
-        {"Прочитать книгу", [](GameState& g) {
+        {"Read the book", [](GameState& g) {
             g.intelligence += 1;
-            g.AddClue("Ритуал нужно проводить в полночь", "Школа");
+            g.AddClue("The ritual must be performed at midnight", "School");
             g.RestoreSanity(10);
-        }, "Книга содержит древние знания. Ваш интеллект повышается (+1)"}
+        }, "The book contains ancient knowledge. Your intelligence increases (+1)"}
     };
     level.SetRoom(2, room3);
 
@@ -110,71 +121,92 @@ DungeonLevel CreateSchoolLevel(GameState& game) {
 }
 
 DungeonLevel CreateChurchLevel(GameState& game) {
-    DungeonLevel level("ЦЕРКОВЬ", 2);
+    DungeonLevel level("CHURCH", 2);
 
     RoomEvent room1;
-    room1.description = "Тишина церкви нарушается лишь каплями воды. Статуи святых, кажется, следят за вами.";
+    room1.description = "Silence in the church is broken only by dripping water. Statues of saints seem to watch you.";
     room1.choices = {
-        {"Помолиться", [](GameState& g) {
+        {"Pray", [](GameState& g) {
             g.RestoreSanity(15);
             g.Heal(5);
-        }, "Молитва приносит покой. +15 рассудка, +5 здоровья"},
+        }, "Prayer brings peace. +15 sanity, +5 health"},
 
-        {"Обыскать алтарь", [](GameState& g) {
-            g.AddItem("Святая вода", "Помогает против нечисти", 1);
-            g.AddClue("Святая вода может открыть тайную дверь", "Церковь");
-        }, "За алтарем вы находите флакон со святой водой!"}
+        {"Search the altar", [](GameState& g) {
+            g.AddItem("Holy Water", "Helps against evil", 1);
+            g.AddClue("Holy water can open a secret door", "Church");
+        }, "Behind the altar you find a vial of holy water!"}
     };
     level.SetRoom(0, room1);
 
     RoomEvent room2;
-    room2.description = "Из подвала церкви доносится странное пение...";
+    room2.description = "Strange chanting comes from the church basement...";
     room2.hasCombat = true;
-    room2.combatEnemy = { "Теневой жрец",
-                        "     /\\___/\\\n"
-                        "    (  o o  )\n"
-                        "    (  =^=  )\n"
-                        "     (_____)\n"
-                        "    /     \\\n"
-                        "   //     \\\\\n"
-                        "  //       \\\\",
-                        PURPLE, 40, 10, 15, 75, "Тёмный гримуар" };
+
+    vector<Ability> enemyAbilities = {
+        {"Shadow Bolt", "Dark magic attack", 4, 12, 20, 8, false, 0, false, "", 0},
+        {"Curse", "Damages sanity over time", 3, 0, 0, 15, false, 0, false, "", 0}
+    };
+
+    Enemy shadowPriest;
+    shadowPriest.name = "Shadow Priest";
+    shadowPriest.ascii = "     /\\___/\\\n    (  o o  )\n    (  =^=  )\n     (_____)\n    /     \\\n   //     \\\\\n  //       \\\\";
+    shadowPriest.color = PURPLE;
+    shadowPriest.health = 40;
+    shadowPriest.maxHealth = 40;
+    shadowPriest.tempo = 15;
+    shadowPriest.damage = 10;
+    shadowPriest.sanityDamage = 15;
+    shadowPriest.rewardMoney = 75;
+    shadowPriest.rewardItem = "Dark Grimoire";
+    shadowPriest.abilities = enemyAbilities;
+
+    room2.combatEnemy = shadowPriest;
     level.SetRoom(1, room2);
 
     return level;
 }
 
 DungeonLevel CreateHospitalLevel(GameState& game) {
-    DungeonLevel level("БОЛЬНИЦА", 2);
+    DungeonLevel level("HOSPITAL", 2);
 
     RoomEvent room1;
-    room1.description = "Пустые коридоры больницы. Издалека слышны странные стоны. В воздухе пахнет лекарствами и чем-то гнилым.";
+    room1.description = "Empty hospital corridors. Strange moans in the distance. The air smells of medicine and something rotten.";
     room1.choices = {
-        {"Зайти в палату", [](GameState& g) {
-            g.AddItem("Аптечка", "Восстанавливает 30 HP", 1);
+        {"Enter the ward", [](GameState& g) {
+            g.AddItem("First Aid Kit", "Restores 30 HP", 1);
             g.Heal(10);
-        }, "В палате вы находите аптечку и используете бинты (+10 HP)"},
+        }, "In the ward you find a first aid kit and use the bandages (+10 HP)"},
 
-        {"Пойти к медсестре", [](GameState& g) {
-            g.AddClue("Медсестра сказала: 'Они боятся света'", "Больница");
+        {"Find the nurse", [](GameState& g) {
+            g.AddClue("The nurse said: 'They are afraid of light'", "Hospital");
             g.RestoreSanity(5);
-        }, "Медсестра даёт вам полезный совет и успокаивает (+5 рассудка)"}
+        }, "The nurse gives you useful advice and calms you (+5 sanity)"}
     };
     level.SetRoom(0, room1);
 
     RoomEvent room2;
-    room2.description = "Вас хватает за ногу безумный пациент!";
+    room2.description = "A deranged patient grabs your leg!";
     room2.hasCombat = true;
-    room2.combatEnemy = { "Безумный пациент",
-                        "    ░░░░░░░\n"
-                        "   ░███████░\n"
-                        "   ░█░░░░░█░\n"
-                        "   ░█░███░█░\n"
-                        "   ░░░████░\n"
-                        "    ░░░░░░\n"
-                        "      ██\n"
-                        "     ████",
-                        RED, 25, 7, 12, 40, "Успокоительное" };
+
+    vector<Ability> enemyAbilities = {
+        {"Surgical Saw", "Brutal attack", 4, 10, 18, 5, false, 0, false, "", 0},
+        {"Delirious Rant", "Confuses and damages sanity", 3, 0, 0, 12, false, 0, false, "", 0}
+    };
+
+    Enemy derangedPatient;
+    derangedPatient.name = "Deranged Patient";
+    derangedPatient.ascii = "    ░░░░░░░\n   ░███████░\n   ░█░░░░░█░\n   ░█░███░█░\n   ░░░████░\n    ░░░░░░\n      ██\n     ████";
+    derangedPatient.color = RED;
+    derangedPatient.health = 25;
+    derangedPatient.maxHealth = 25;
+    derangedPatient.tempo = 10;
+    derangedPatient.damage = 7;
+    derangedPatient.sanityDamage = 12;
+    derangedPatient.rewardMoney = 40;
+    derangedPatient.rewardItem = "Sedative";
+    derangedPatient.abilities = enemyAbilities;
+
+    room2.combatEnemy = derangedPatient;
     level.SetRoom(1, room2);
 
     return level;
